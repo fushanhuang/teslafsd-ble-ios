@@ -7,31 +7,24 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Show Xcode
         run: xcodebuild -version
-
       - name: Install ldid
         run: brew install ldid
-
       - name: Build + fake-sign + pack IPA
         working-directory: TeslaFSD-BLE
         run: chmod +x build-ipa.sh && ./build-ipa.sh
-
       - name: Verify IPA
         working-directory: TeslaFSD-BLE
         run: |
           unzip -l build/TeslaFSD-BLE.ipa | head -20
-          echo "--- size ---"
           ls -lh build/TeslaFSD-BLE.ipa
-          echo "--- sha256 ---"
           shasum -a 256 build/TeslaFSD-BLE.ipa
-
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
