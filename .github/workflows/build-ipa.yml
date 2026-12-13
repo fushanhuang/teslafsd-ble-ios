@@ -17,10 +17,8 @@ jobs:
       - name: Install ldid
         run: brew install ldid
       - name: Build + fake-sign + pack IPA
-        working-directory: TeslaFSD-BLE
         run: chmod +x build-ipa.sh && ./build-ipa.sh
       - name: Verify IPA
-        working-directory: TeslaFSD-BLE
         run: |
           unzip -l build/TeslaFSD-BLE.ipa | head -20
           ls -lh build/TeslaFSD-BLE.ipa
@@ -29,6 +27,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: TeslaFSD-BLE-TrollStore-IPA
-          path: TeslaFSD-BLE/build/TeslaFSD-BLE.ipa
+          path: build/TeslaFSD-BLE.ipa
           if-no-files-found: error
           retention-days: 90
